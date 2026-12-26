@@ -1,0 +1,31 @@
+name: Refresh contribution updates
+
+on:
+  schedule:
+    - cron: '20 21 * * *' # 毎日 6:20（日本時間）
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contribution-updates
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh merged pull requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node contributions/refresh-updates.mjs contributions/updates.json
+      - name: Commit when changed
+        run: |
+          git diff --quiet -- contributions/updates.json && exit 0
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh contribution updates' -- contributions/updates.json
+          git push

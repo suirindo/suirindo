@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "asOf": "2026-12-25",
+  "checkedOn": "2026-12-25",
+  "mergedPullRequests": [
+    {
+      "mergedAt": "2026-12-25T00:52:54Z",
+      "repo": "orridian/osel",
+      "number": 62,
+      "title": "Document a pytest gate for the OSEL Python API"
+    }
+  ],
+  "items": [],
+  "pending": [],
+  "remove": []
+}
