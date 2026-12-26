@@ -1,8 +1,44 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-25",
+  "asOf": "2026-12-26",
   "checkedOn": "2026-12-25",
   "mergedPullRequests": [
+    {
+      "mergedAt": "2026-12-25T15:30:28Z",
+      "repo": "NAMAN-VERMA-02/agentreplay",
+      "number": 19,
+      "title": "docs: say that tool order is compared per server"
+    },
+    {
+      "mergedAt": "2026-12-25T13:01:20Z",
+      "repo": "EschatiaLabs/localdive",
+      "number": 248,
+      "title": "test(replay): replay recorded local model replies in CI without a model server"
+    },
+    {
+      "mergedAt": "2026-12-25T09:19:47Z",
+      "repo": "Klika-Wong/handoff-ledger-mcp",
+      "number": 23,
+      "title": "Add an offline example and tests for reusing shared findings"
+    },
+    {
+      "mergedAt": "2026-12-25T07:09:53Z",
+      "repo": "cryptuon/switchboard",
+      "number": 95,
+      "title": "Point the Sui endpoint defaults at the GraphQL RPC service"
+    },
+    {
+      "mergedAt": "2026-12-25T06:21:48Z",
+      "repo": "cryptuon/switchboard",
+      "number": 81,
+      "title": "programs: key chains by the SHA-256 of their CAIP-2 id"
+    },
+    {
+      "mergedAt": "2026-12-25T05:14:29Z",
+      "repo": "nrzz/codex-config-doctor",
+      "number": 6,
+      "title": "read why --file - from stdin"
+    },
     {
       "mergedAt": "2026-12-25T00:52:54Z",
       "repo": "orridian/osel",
