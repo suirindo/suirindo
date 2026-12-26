@@ -1,8 +1,20 @@
 {
   "schemaVersion": 1,
-  "asOf": "2026-12-26",
+  "asOf": "2026-12-27",
   "checkedOn": "2026-12-25",
   "mergedPullRequests": [
+    {
+      "mergedAt": "2026-12-26T20:18:24Z",
+      "repo": "cryptuon/polybot",
+      "number": 179,
+      "title": "test(mcp): pin down how paper orders behave around the approval queue"
+    },
+    {
+      "mergedAt": "2026-12-26T14:48:15Z",
+      "repo": "NAMAN-VERMA-02/agentreplay",
+      "number": 20,
+      "title": "diff: compare the order of calls on different servers"
+    },
     {
       "mergedAt": "2026-12-25T15:30:28Z",
       "repo": "NAMAN-VERMA-02/agentreplay",
