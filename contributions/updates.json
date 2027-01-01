@@ -1,8 +1,56 @@
 {
   "schemaVersion": 1,
-  "asOf": "2027-01-01",
+  "asOf": "2027-01-02",
   "checkedOn": "2027-01-01",
   "mergedPullRequests": [
+    {
+      "mergedAt": "2027-01-01T12:57:12Z",
+      "repo": "olo-labs/olo",
+      "number": 908,
+      "title": "docs: credit manual testing workflow suggestions"
+    },
+    {
+      "mergedAt": "2027-01-01T11:22:43Z",
+      "repo": "esploro-group/regulus",
+      "number": 446,
+      "title": "feat(privacy): redact card numbers in /v1/check, including single digits"
+    },
+    {
+      "mergedAt": "2027-01-01T10:32:48Z",
+      "repo": "cs0lar/treelang",
+      "number": 287,
+      "title": "test(observability): add fixtures for selected tool-result fields"
+    },
+    {
+      "mergedAt": "2027-01-01T10:05:46Z",
+      "repo": "martinfrancois/WAF-AbuseIPDB",
+      "number": 86,
+      "title": "fix: keep timestamps when redacting IPv6 addresses"
+    },
+    {
+      "mergedAt": "2027-01-01T09:37:08Z",
+      "repo": "esploro-group/voicegate",
+      "number": 57,
+      "title": "Add redacted transcripts through regulus"
+    },
+    {
+      "mergedAt": "2027-01-01T05:50:50Z",
+      "repo": "rahmankhanjohn/failover-budget",
+      "number": 8,
+      "title": "Check every README badge offline"
+    },
+    {
+      "mergedAt": "2027-01-01T04:11:02Z",
+      "repo": "esploro-group/mpl",
+      "number": 69,
+      "title": "feat(examples): run the whole finance stack with one command"
+    },
+    {
+      "mergedAt": "2027-01-01T00:31:26Z",
+      "repo": "GoogleCloudPlatform/scion",
+      "number": 8263,
+      "title": "fix(runtimebroker): write reset-auth token files 0600 and replace a stale temp file"
+    },
     {
       "mergedAt": "2026-12-31T15:35:08Z",
       "repo": "subratojec/alertflow",
