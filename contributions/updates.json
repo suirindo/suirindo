@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "asOf": "2027-01-01",
-  "checkedOn": "2026-12-25",
+  "checkedOn": "2027-01-01",
   "mergedPullRequests": [
     {
       "mergedAt": "2026-12-31T15:35:08Z",
@@ -124,7 +124,389 @@
       "title": "Document a pytest gate for the OSEL Python API"
     }
   ],
-  "items": [],
+  "items": [
+    {
+      "area": "oss",
+      "stage": "settled",
+      "arc": false,
+      "href": "https://github.com/microsoft/fabric-cicd/pull/1262",
+      "ja": {
+        "label": "Microsoft fabric-cicd：読めないフォルダーの中身を削除する不具合",
+        "status": "当社の変更を統合（2026年12月30日）",
+        "note": "リポジトリのフォルダーを読めないとき、配備済みの項目が警告なしに削除される不具合を報告し、修正しました。今は、何も変更しないうちにエラーで止まります。",
+        "protect": [
+          "警告なしに",
+          "エラーで止まります。"
+        ]
+      },
+      "en": {
+        "label": "Microsoft fabric-cicd: Unreadable folders led to deletions",
+        "status": "Our fix was merged on 2026-12-30",
+        "note": "If a repository folder could not be read, the tool deleted the deployed items it held, with no warning. We reported this and wrote the fix: the run now stops with an error before anything is changed."
+      }
+    },
+    {
+      "area": "oss",
+      "stage": "settled",
+      "arc": false,
+      "href": "https://github.com/aws-powertools/powertools-lambda-typescript/pull/6196",
+      "ja": {
+        "label": "AWS Powertools for Lambda：古い処理が新しい処理の記録を消す不具合",
+        "status": "当社の報告を受けて修正・v2.39.0に収録",
+        "note": "期限が切れた処理が、引き継いだ別の処理の記録を書き換えたり消したりする不具合を報告しました。保守者が当社の試験で再現を確認し、別の開発者による修正がv2.39.0に入りました。",
+        "protect": [
+          "当社の試験で",
+          "v2.39.0に入りました。"
+        ]
+      },
+      "en": {
+        "label": "AWS Powertools for Lambda: A stale run could erase a newer run’s record",
+        "status": "Fixed after our report · released in v2.39.0",
+        "note": "We reported that an execution whose record had expired could overwrite or delete the record of the execution that replaced it. A maintainer confirmed it with our test, and another contributor’s fix shipped in v2.39.0."
+      }
+    },
+    {
+      "area": "oss",
+      "stage": "settled",
+      "arc": false,
+      "href": "https://github.com/GoogleCloudPlatform/scion/pull/8263",
+      "ja": {
+        "label": "Google Cloud Scion：認証トークンのファイル権限",
+        "status": "当社の変更を統合（2027年1月1日）",
+        "note": "認証をやり直すと、トークンのファイルがほかの利用者にも読める権限で作られていました。本人だけが読める権限に直し、残った一時ファイルのために失敗し続ける問題も解消しました。",
+        "protect": [
+          "本人だけが読める",
+          "解消しました。"
+        ]
+      },
+      "en": {
+        "label": "Google Cloud Scion: File permissions on auth tokens",
+        "status": "Our fix was merged on 2027-01-01",
+        "note": "Resetting an agent’s authentication left its token file readable by other users. We made it readable by its owner only, and fixed a leftover temporary file that kept the reset failing."
+      }
+    },
+    {
+      "area": "oss",
+      "stage": "settled",
+      "arc": false,
+      "href": "https://github.com/lukas-krecan/ShedLock/pull/4017",
+      "ja": {
+        "label": "ShedLock：別のサーバーが取ったロックを解除する不具合",
+        "status": "当社の変更を統合（2026年12月29日）",
+        "note": "定期処理の二重実行を防ぐJavaのライブラリで、期限が切れた処理が、別のサーバーが取り直したロックの期限を縮めてしまう場合を直しました。対象はAmazon S3を使う構成です。",
+        "protect": [
+          "二重実行を防ぐ",
+          "対象はAmazon S3を使う構成です。"
+        ]
+      },
+      "en": {
+        "label": "ShedLock: Releasing a lock that another server holds",
+        "status": "Our fix was merged on 2026-12-29",
+        "note": "ShedLock keeps scheduled Java jobs from running twice. With its Amazon S3 storage, a job whose lock had expired could cut short the lock another server had since taken. Our change checks the owner first."
+      }
+    },
+    {
+      "area": "oss",
+      "stage": "settled",
+      "arc": false,
+      "href": "https://github.com/Samsung/LPVS/pull/974",
+      "ja": {
+        "label": "Samsung LPVS：検査の失敗が「成功」と表示される不具合",
+        "status": "当社の報告を受けて修正・統合（2026年12月29日）",
+        "note": "ライセンス検査がすべて失敗しても、プルリクエストに「成功」と表示される不具合を、再現結果とともに報告しました。保守者が修正し、失敗はエラーと表示されるようになりました。",
+        "protect": [
+          "「成功」と表示される",
+          "表示されるようになりました。"
+        ]
+      },
+      "en": {
+        "label": "Samsung LPVS: Failed licence scans were shown as a success",
+        "status": "Fixed after our report · merged on 2026-12-29",
+        "note": "When every licence scan of a pull request failed, the tool still marked it as a success. We reported this with a reproduction. A maintainer fixed it, and failed scans now show as errors."
+      }
+    },
+    {
+      "area": "oss",
+      "stage": "settled",
+      "arc": false,
+      "href": "https://github.com/langgraph4j/langgraph4j/issues/558",
+      "ja": {
+        "label": "LangGraph4j：長い会話の保存データを読み戻せない不具合",
+        "status": "当社の報告を受けて修正・v1.9.17に収録",
+        "note": "AIエージェントの保存データが約20MBを超えると、その会話を二度と開けなくなる不具合を報告しました。保守者が当社の提案した修正を採用し、大きな履歴の試験も加えて、v1.9.17で公開しました。",
+        "protect": [
+          "二度と開けなくなる",
+          "v1.9.17で公開しました。"
+        ]
+      },
+      "en": {
+        "label": "LangGraph4j: Long agent sessions could not be reopened",
+        "status": "Fixed after our report · released in v1.9.17",
+        "note": "Once an AI agent’s saved state passed about 20 MB, that session could never be opened again. We reported the cause. The maintainer applied the fix we suggested, added a test with a large history, and released both in v1.9.17."
+      }
+    },
+    {
+      "area": "oss",
+      "stage": "settled",
+      "arc": false,
+      "href": "https://github.com/seaweedfs/seaweedfs/issues/14622",
+      "ja": {
+        "label": "SeaweedFS：失敗した作り直しでバックアップが消える不具合",
+        "status": "当社の報告を受けて修正・4.60に収録",
+        "note": "バックアップの作り直しが途中で失敗すると、元の正常なコピーも消えることを、1.2GBのデータで再現して報告しました。今は、新しいコピーが完成してから入れ替わります。",
+        "protect": [
+          "1.2GBのデータで",
+          "入れ替わります。"
+        ]
+      },
+      "en": {
+        "label": "SeaweedFS: A failed rebuild erased the good backup",
+        "status": "Fixed after our report · released in 4.60",
+        "note": "If rebuilding a backup failed partway, the last good copy was already gone. We showed this with a 1.2 GB volume. The project now keeps the old copy until the new one is complete."
+      }
+    },
+    {
+      "area": "oss",
+      "stage": "settled",
+      "arc": false,
+      "href": "https://github.com/mikro-orm/mikro-orm/issues/9032",
+      "ja": {
+        "label": "MikroORM：名前の間違いで変更がすべて取り消される不具合",
+        "status": "当社の報告を受けて修正・v7.2.17に収録",
+        "note": "データベースの変更を途中まで戻す命令に、存在しない名前を渡すと、すべての変更が取り消されて成功と表示される不具合を報告しました。今は、実行する前にエラーで止まります。",
+        "protect": [
+          "すべての変更が",
+          "エラーで止まります。"
+        ]
+      },
+      "en": {
+        "label": "MikroORM: A wrong name rolled back every migration",
+        "status": "Fixed after our report · released in v7.2.17",
+        "note": "Rolling back to a migration name that did not exist reverted every migration and reported success. In our example, all tables were dropped. It now stops with an error before running anything."
+      }
+    },
+    {
+      "area": "oss",
+      "stage": "settled",
+      "arc": false,
+      "href": "https://github.com/coleifer/huey/issues/934",
+      "ja": {
+        "label": "huey：取り消した処理が再試行され続ける不具合",
+        "status": "当社の報告を受けて修正・3.5.6に収録",
+        "note": "実行中の処理を取り消しても、失敗後の再試行が止まらず、予定を組み直すと二重に動く不具合を報告しました。作者が修正し、3.5.6の変更履歴に当社の報告番号が載っています。",
+        "protect": [
+          "再試行が止まらず、",
+          "載っています。"
+        ]
+      },
+      "en": {
+        "label": "huey: Cancelled tasks kept retrying",
+        "status": "Fixed after our report · released in 3.5.6",
+        "note": "Cancelling a Python background task while it ran did not stop its later retries, and rescheduling it then ran it twice. We reported this; the author’s fix is listed against our report in the 3.5.6 changelog."
+      }
+    },
+    {
+      "area": "oss",
+      "stage": "settled",
+      "arc": false,
+      "href": "https://github.com/i-am-bee/beeai-framework/issues/2238",
+      "ja": {
+        "label": "BeeAI Framework：利用者が断った操作を「成功」と数える不具合",
+        "status": "当社の報告を受けて修正・統合（2026年12月28日）",
+        "note": "利用者がAIエージェントの操作を断っても成功した操作と記録され、その後に続く操作まで使えるようになる不具合を報告しました。別の開発者が修正し、断られた操作は区別されるようになりました。",
+        "protect": [
+          "成功した操作と記録され、",
+          "区別されるようになりました。"
+        ]
+      },
+      "en": {
+        "label": "BeeAI Framework: A refused action counted as done",
+        "status": "Fixed after our report · merged on 2026-12-28",
+        "note": "When a user refused an AI agent’s tool call, it was recorded as successful, which unlocked the tools meant to run after it. We reported this, and another contributor’s fix now marks refused calls as denied."
+      }
+    },
+    {
+      "area": "oss",
+      "stage": "settled",
+      "arc": false,
+      "href": "https://github.com/kopia/kopia/pull/6009",
+      "ja": {
+        "label": "Kopia：バックアップ前後の処理がすぐ止まる不具合",
+        "status": "当社の報告を受けて修正・統合（2026年12月29日）",
+        "note": "バックアップの前後に並行して動かす設定の処理が、始まった直後に強制終了される不具合を報告しました。別の開発者の修正が統合され、最後まで動くようになりました。",
+        "protect": [
+          "強制終了される",
+          "動くようになりました。"
+        ]
+      },
+      "en": {
+        "label": "Kopia: Background backup actions were killed at the start",
+        "status": "Fixed after our report · merged on 2026-12-29",
+        "note": "Actions set to run in the background around a backup were killed right after they started. We reported this, and another contributor’s fix, which lets them finish, was merged."
+      }
+    },
+    {
+      "area": "oss",
+      "stage": "settled",
+      "arc": false,
+      "href": "https://github.com/locustio/locust/pull/3723",
+      "ja": {
+        "label": "Locust：負荷試験が終わらずに残る不具合",
+        "status": "当社の報告を受けて修正・統合（2026年12月30日）",
+        "note": "画面なしで動かす負荷試験で、最後の実行役が落ちると、親の処理がいつまでも残る不具合を報告しました。別の開発者の修正が統合され、自動で終了するようになりました。",
+        "protect": [
+          "いつまでも残る",
+          "終了するようになりました。"
+        ]
+      },
+      "en": {
+        "label": "Locust: Load tests that never ended",
+        "status": "Fixed after our report · merged on 2026-12-30",
+        "note": "In a headless load test, the main process stayed alive after its last worker died. We reported this, and another contributor’s fix, which makes it quit, was merged."
+      }
+    },
+    {
+      "area": "oss",
+      "stage": "settled",
+      "arc": false,
+      "href": "https://github.com/fluent/fluentd/pull/5872",
+      "ja": {
+        "label": "Fluentd：同じデータを二重に処理する不具合",
+        "status": "当社の報告を受けて修正・統合（2026年12月31日）",
+        "note": "外部の命令の制限時間を長くすると、最初の処理が終わらないうちに、同じデータが2つ目の処理にも渡される不具合を報告しました。別の開発者の修正が統合されています。",
+        "protect": [
+          "2つ目の処理にも",
+          "統合されています。"
+        ]
+      },
+      "en": {
+        "label": "Fluentd: The same data handed to two processes",
+        "status": "Fixed after our report · merged on 2026-12-31",
+        "note": "With a long command timeout, the same chunk of log data was passed to a second process while the first was still running. We reported this, and another contributor’s fix was merged."
+      }
+    },
+    {
+      "area": "oss",
+      "stage": "settled",
+      "arc": false,
+      "href": "https://github.com/esploro-group/mpl/pull/69",
+      "ja": {
+        "label": "Esploro MPL：AIエージェントの記帳と承認を1つの命令で試す実演",
+        "status": "当社の変更を統合（2027年1月1日）",
+        "note": "少額の記帳は通し、高額の記帳は人の承認まで止め、個人情報は伏せて記録する流れを、1つの命令で確かめられる実演を作りました。保守者から担当の指名を受けて提出したものです。取引のデータは架空です。",
+        "protect": [
+          "人の承認まで止め、",
+          "取引のデータは架空です。"
+        ]
+      },
+      "en": {
+        "label": "Esploro MPL: A one-command demo of approvals for AI agents",
+        "status": "Our change was merged on 2027-01-01",
+        "note": "We built a demo that runs with one command: small ledger entries pass, large ones wait for a person’s approval, and personal data is redacted in the audit records. A maintainer assigned us the work. All transactions are made up."
+      }
+    },
+    {
+      "area": "oss",
+      "stage": "open",
+      "arc": false,
+      "href": "https://github.com/auth0/auth0-deploy-cli/pull/1560",
+      "ja": {
+        "label": "Auth0 Deploy CLI：削除を禁じる設定が効かない不具合",
+        "status": "修正のPRが当社の報告と原因調査を明記・未統合",
+        "note": "削除を禁じる設定を環境変数で渡すと、9か所で無視され、設定が削除される不具合を報告し、原因を示しました。別の開発者が修正案を出し、発見は当社の貢献だと書いています。",
+        "protect": [
+          "9か所で無視され、",
+          "書いています。"
+        ]
+      },
+      "en": {
+        "label": "Auth0 Deploy CLI: A “do not delete” setting was ignored",
+        "status": "Fix proposed, crediting our report · not merged",
+        "note": "With deletion switched off through an environment variable, some settings were still deleted. We reported this and traced the cause. Another developer’s pull request fixes nine places and credits us with the find."
+      }
+    },
+    {
+      "area": "standards",
+      "stage": "settled",
+      "arc": false,
+      "href": "https://github.com/OWASP/www-project-ai-security-and-privacy-guide/pull/347",
+      "ja": {
+        "label": "OWASP AI Exchange：AIエージェントの操作と承認の確かめ方",
+        "status": "当社の文章を統合（2026年12月26日）",
+        "note": "エージェントの操作が承認された作業と合うかを照合し、実行の直前に承認の前提を確かめ直す手順と試験を書きました。公開の議論で出た意見も取り入れています。貢献者の一覧にNetsujo Inc.として載っています。",
+        "protect": [
+          "実行の直前に",
+          "Netsujo Inc.として",
+          "載っています。"
+        ]
+      },
+      "en": {
+        "label": "OWASP AI Exchange: Checking agent actions against approvals",
+        "status": "Our text was merged on 2026-12-26",
+        "note": "We wrote guidance and a test for checking an AI agent’s action against the approved task, and for rechecking what the approval relied on just before it runs. It draws on points from a public discussion. Netsujo Inc. is in the contributor list."
+      }
+    },
+    {
+      "area": "standards",
+      "stage": "open",
+      "arc": false,
+      "href": "https://github.com/open-telemetry/semantic-conventions-genai/pull/941",
+      "ja": {
+        "label": "OpenTelemetry：AIエージェントの再試行の数え方",
+        "status": "草案のPRが当社の事例を採用・未統合",
+        "note": "ツールの呼び出し回数に自動の再試行を含めるかという議論に、呼び出し2回、試行4回、結果2件の事例を出しました。草案のPRがこの事例を当社の提案と明記し、別の参加者が検証用の実装を作っています。",
+        "protect": [
+          "試行4回、",
+          "作っています。"
+        ]
+      },
+      "en": {
+        "label": "OpenTelemetry: Counting retries of agent tool calls",
+        "status": "Our case used in a draft PR · not merged",
+        "note": "In the discussion on whether automatic retries count as tool calls, we gave a case with two calls, four attempts and two results. A draft PR names it as ours, and another participant built a validation example from it."
+      }
+    },
+    {
+      "area": "research",
+      "stage": "open",
+      "arc": false,
+      "href": "https://github.com/desmond-lartey/ghana-open-data-community/issues/12#issuecomment-8259479131",
+      "ja": {
+        "label": "Ghana Open Data：気候データの独立した再計算",
+        "status": "公開の共同検討が進行中",
+        "note": "ガーナの3つの観測所の降水量と気温について、公開された年ごとの値から傾向を計算し直し、掲載された6つの値と表示の桁まで一致しました。誤差の幅に残る違いは、ほかの参加者と原因を調べています。",
+        "protect": [
+          "桁まで一致しました。",
+          "調べています。"
+        ]
+      },
+      "en": {
+        "label": "Ghana Open Data: Independent recalculation of climate trends",
+        "status": "Public collaboration in progress",
+        "note": "From published yearly rainfall and temperature figures for three stations in Ghana, we recalculated the trends and matched all six values shown on the portal. A remaining difference in the error ranges is being examined with other participants."
+      }
+    },
+    {
+      "area": "policy",
+      "stage": "submitted",
+      "arc": true,
+      "href": "https://www.govinfo.gov/content/pkg/FR-2026-12-01/html/2026-24372.htm",
+      "ja": {
+        "label": "米FDIC：IT検査に関する情報提供の募集",
+        "status": "2026年12月24日提出",
+        "note": "承認の取り消し、同時の更新、中断した後の再送を確かめる3つの試験を提案しました。",
+        "protect": [
+          "3つの試験を",
+          "提案しました。"
+        ]
+      },
+      "en": {
+        "label": "FDIC, United States: Request for information on IT exams",
+        "status": "Submitted 2026-12-24",
+        "note": "We proposed three tests: withdrawal of an approval, simultaneous updates, and resending after an interruption."
+      }
+    }
+  ],
   "pending": [],
   "remove": []
 }
